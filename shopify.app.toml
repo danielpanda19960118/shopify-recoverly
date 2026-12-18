@@ -1,0 +1,27 @@
+# Recoverly — Shopify app config
+# Org: Turtle English (255813422) | App: 461749223425 | Dev store: turtle-english
+# App Store registration $19 paid 2026-12-18 (one-time, per Partner account)
+name = "Recoverly"
+client_id = "9dbe3e421ffe8c8da32ecebca4fb631e"
+application_url = "https://REPLACE-WITH-PRODUCTION-DOMAIN.example.com"
+embedded = true
+
+[access_scopes]
+# Minimal scopes: read orders (disputes/fulfillment), read customers (health)
+# Protected customer data access must be requested in Partner Dashboard before review.
+scopes = "read_orders,read_customers,read_fulfillments"
+
+[auth]
+redirect_urls = [ "https://REPLACE-WITH-PRODUCTION-DOMAIN.example.com/auth/callback" ]
+
+[webhooks]
+api_version = "2026-07"
+
+[[webhooks.subscriptions]]
+topics = [ "app/uninstalled" ]
+uri = "/webhooks/app/uninstalled"
+
+# Mandatory compliance webhooks (must return 401 on invalid HMAC)
+[[webhooks.subscriptions]]
+compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+uri = "/webhooks/compliance"
